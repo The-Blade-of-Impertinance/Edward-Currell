@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,493 +8,265 @@
 <title>Berty's Exam Timetable 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════
-   THEME TOKENS
-═══════════════════════════════════════════ */
 :root {
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 14px; --radius-sm: 8px;
   --shadow: 0 2px 16px rgba(0,0,0,0.07);
   --shadow-lg: 0 16px 56px rgba(0,0,0,0.18);
   --transition: 0.22s ease;
 }
-
 [data-theme="light"] {
-  --bg:          #FAF7F4;
-  --surface:     #FFFFFF;
-  --surface2:    #F2EEE9;
-  --surface3:    #E8E3DC;
-  --border:      #E0D9D1;
-  --border2:     #CBC3B9;
-  --text:        #1C1714;
-  --text2:       #5C544C;
-  --text3:       #9A9089;
-  --accent:      #C8102E;
-  --accent-bg:   #FDF0F2;
-  --accent-text: #9E0A22;
-  --header-bg:   #1C1714;
-  --header-text: #FFFFFF;
-  --header-dim:  rgba(255,255,255,0.4);
-  --header-meta: rgba(255,255,255,0.6);
-  --nav-bg:      #FFFFFF;
-  --today-bg:    #C8102E;
-  --today-text:  #FFFFFF;
-  --empty-bg:    #F5F1EC;
-  --modal-bg:    #FFFFFF;
-  --overlay:     rgba(20,14,10,0.6);
+  --bg:#FAF7F4; --surface:#FFFFFF; --surface2:#F2EEE9; --surface3:#E8E3DC;
+  --border:#E0D9D1; --border2:#CBC3B9;
+  --text:#1C1714; --text2:#5C544C; --text3:#9A9089;
+  --accent:#C8102E; --accent-bg:#FDF0F2; --accent-text:#9E0A22;
+  --header-bg:#1C1714; --header-text:#FFFFFF;
+  --header-dim:rgba(255,255,255,0.4); --header-meta:rgba(255,255,255,0.6);
+  --nav-bg:#FFFFFF; --today-bg:#C8102E; --today-text:#FFFFFF;
+  --empty-bg:#F5F1EC; --modal-bg:#FFFFFF; --overlay:rgba(20,14,10,0.6);
   --no-exam-icon:#D4CCC5;
-  --c-bio:    #EAF6EF; --ct-bio:   #1A6B38;
-  --c-chem:   #F0ECFB; --ct-chem:  #5530A0;
-  --c-phys:   #E8F0FD; --ct-phys:  #1A4FC2;
-  --c-maths:  #FEF3E6; --ct-maths: #A04A00;
-  --c-eng:    #E6F4F4; --ct-eng:   #0A6868;
-  --c-engl:   #FCEEF5; --ct-engl:  #A01E58;
-  --c-welsh:  #FDEEE9; --ct-welsh: #B03010;
-  --c-cs:     #E6F2F8; --ct-cs:    #0C5A7A;
-  --c-dt:     #F4F4E6; --ct-dt:    #4A4A10;
+  --seat-bg:#FFF8E1; --seat-text:#7A5C00; --seat-border:#F0D060;
+  --room-bg:#E8F4FD; --room-text:#0A4A7A; --room-border:#90C8F0;
+  --c-bio:#EAF6EF; --ct-bio:#1A6B38;
+  --c-chem:#F0ECFB; --ct-chem:#5530A0;
+  --c-phys:#E8F0FD; --ct-phys:#1A4FC2;
+  --c-maths:#FEF3E6; --ct-maths:#A04A00;
+  --c-eng:#E6F4F4; --ct-eng:#0A6868;
+  --c-engl:#FCEEF5; --ct-engl:#A01E58;
+  --c-welsh:#FDEEE9; --ct-welsh:#B03010;
+  --c-cs:#E6F2F8; --ct-cs:#0C5A7A;
+  --c-dt:#F4F4E6; --ct-dt:#4A4A10;
 }
-
 [data-theme="dark"] {
-  --bg:          #0F0D0C;
-  --surface:     #1A1715;
-  --surface2:    #232019;
-  --surface3:    #2E2A26;
-  --border:      #302C28;
-  --border2:     #4A4440;
-  --text:        #F0EBE5;
-  --text2:       #A89F96;
-  --text3:       #6A625A;
-  --accent:      #E8294A;
-  --accent-bg:   #2A1015;
-  --accent-text: #F5788A;
-  --header-bg:   #0A0908;
-  --header-text: #F0EBE5;
-  --header-dim:  rgba(240,235,229,0.3);
-  --header-meta: rgba(240,235,229,0.55);
-  --nav-bg:      #1A1715;
-  --today-bg:    #E8294A;
-  --today-text:  #FFFFFF;
-  --empty-bg:    #0D0B0A;
-  --modal-bg:    #1E1B18;
-  --overlay:     rgba(0,0,0,0.78);
+  --bg:#0F0D0C; --surface:#1A1715; --surface2:#232019; --surface3:#2E2A26;
+  --border:#302C28; --border2:#4A4440;
+  --text:#F0EBE5; --text2:#A89F96; --text3:#6A625A;
+  --accent:#E8294A; --accent-bg:#2A1015; --accent-text:#F5788A;
+  --header-bg:#0A0908; --header-text:#F0EBE5;
+  --header-dim:rgba(240,235,229,0.3); --header-meta:rgba(240,235,229,0.55);
+  --nav-bg:#1A1715; --today-bg:#E8294A; --today-text:#FFFFFF;
+  --empty-bg:#0D0B0A; --modal-bg:#1E1B18; --overlay:rgba(0,0,0,0.78);
   --no-exam-icon:#3A3530;
-  --c-bio:    #0D2A18; --ct-bio:   #5ECA8A;
-  --c-chem:   #1A1030; --ct-chem:  #B090F0;
-  --c-phys:   #0A1830; --ct-phys:  #6898F0;
-  --c-maths:  #281600; --ct-maths: #F0A050;
-  --c-eng:    #002020; --ct-eng:   #40C8C8;
-  --c-engl:   #280A18; --ct-engl:  #F080B0;
-  --c-welsh:  #280C04; --ct-welsh: #F07050;
-  --c-cs:     #001A28; --ct-cs:    #50B0D8;
-  --c-dt:     #181800; --ct-dt:    #C8C850;
+  --seat-bg:#2A2000; --seat-text:#F0C840; --seat-border:#604800;
+  --room-bg:#001828; --room-text:#60B8E8; --room-border:#104060;
+  --c-bio:#0D2A18; --ct-bio:#5ECA8A;
+  --c-chem:#1A1030; --ct-chem:#B090F0;
+  --c-phys:#0A1830; --ct-phys:#6898F0;
+  --c-maths:#281600; --ct-maths:#F0A050;
+  --c-eng:#002020; --ct-eng:#40C8C8;
+  --c-engl:#280A18; --ct-engl:#F080B0;
+  --c-welsh:#280C04; --ct-welsh:#F07050;
+  --c-cs:#001A28; --ct-cs:#50B0D8;
+  --c-dt:#181800; --ct-dt:#C8C850;
 }
 
-/* ═══════════════════════════════════════════
-   RESET & BASE
-═══════════════════════════════════════════ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  transition: background var(--transition), color var(--transition);
-  -webkit-font-smoothing: antialiased;
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--transition),color var(--transition);-webkit-font-smoothing:antialiased;}
 
-/* ═══════════════════════════════════════════
-   HEADER
-═══════════════════════════════════════════ */
-.header {
-  background: var(--header-bg);
-  padding-top: env(safe-area-inset-top, 0);
-  transition: background var(--transition);
-}
-.header-inner {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 1.75rem;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.header-left { flex: 1; min-width: 0; }
-.header-tag {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--header-dim);
-  margin-bottom: 10px;
-  font-weight: 500;
-}
-.header h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(20px, 4.5vw, 28px);
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--header-text);
-}
-.header-nick { font-style: italic; color: var(--header-dim); }
-.header-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin-top: 12px;
-}
-.header-meta span { font-size: 11px; color: var(--header-dim); }
-.header-meta strong { color: var(--header-meta); font-weight: 500; }
+/* HEADER */
+.header{background:var(--header-bg);padding-top:env(safe-area-inset-top,0);transition:background var(--transition);}
+.header-inner{max-width:900px;margin:0 auto;padding:2rem 1.25rem 1.75rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.header-left{flex:1;min-width:0;}
+.header-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--header-dim);margin-bottom:10px;font-weight:500;}
+.header h1{font-family:'DM Serif Display',serif;font-size:clamp(20px,4.5vw,28px);font-weight:400;line-height:1.2;color:var(--header-text);}
+.header-nick{font-style:italic;color:var(--header-dim);}
+.header-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;}
+.header-meta span{font-size:11px;color:var(--header-dim);}
+.header-meta strong{color:var(--header-meta);font-weight:500;}
+.theme-btn{flex-shrink:0;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;transition:background .18s;touch-action:manipulation;}
+.theme-btn:hover{background:rgba(255,255,255,.14);}
+.theme-btn:active{transform:scale(.92);}
+[data-theme="light"] .theme-icon-dark{display:none;}
+[data-theme="dark"]  .theme-icon-light{display:none;}
+.accent-bar{height:3px;background:var(--accent);}
 
-.theme-btn {
-  flex-shrink: 0;
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,0.18);
-  background: rgba(255,255,255,0.07);
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 17px;
-  transition: background 0.18s;
-  touch-action: manipulation;
-}
-.theme-btn:hover { background: rgba(255,255,255,0.14); }
-.theme-btn:active { transform: scale(0.92); }
-[data-theme="light"] .theme-icon-dark { display: none; }
-[data-theme="dark"]  .theme-icon-light { display: none; }
+/* NAV */
+.nav-bar{background:var(--nav-bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;transition:background var(--transition),border-color var(--transition);}
+.nav-inner{max-width:900px;margin:0 auto;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-tab{padding:13px 16px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:none;background:none;border-bottom:2.5px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;touch-action:manipulation;}
+.nav-tab:active{opacity:.7;}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
 
-.accent-bar { height: 3px; background: var(--accent); }
+/* MAIN */
+.main{max-width:900px;margin:0 auto;padding:1.5rem 1rem 5rem;}
+.panel{display:none;} .panel.active{display:block;}
 
-/* ═══════════════════════════════════════════
-   NAV
-═══════════════════════════════════════════ */
-.nav-bar {
-  background: var(--nav-bg);
-  border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 100;
-  transition: background var(--transition), border-color var(--transition);
-}
-.nav-inner {
-  max-width: 900px; margin: 0 auto;
-  display: flex; overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.nav-inner::-webkit-scrollbar { display: none; }
-.nav-tab {
-  padding: 13px 16px;
-  font-size: 13px; font-weight: 500;
-  color: var(--text2);
-  cursor: pointer; border: none; background: none;
-  border-bottom: 2.5px solid transparent;
-  white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-  touch-action: manipulation;
-}
-.nav-tab:active { opacity: 0.7; }
-.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.75rem;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 14px;transition:background var(--transition),border-color var(--transition);}
+.stat-n{font-family:'DM Serif Display',serif;font-size:32px;color:var(--accent);line-height:1;}
+.stat-l{font-size:11px;color:var(--text3);margin-top:4px;}
 
-/* ═══════════════════════════════════════════
-   MAIN
-═══════════════════════════════════════════ */
-.main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 5rem; }
-.panel { display: none; }
-.panel.active { display: block; }
+.section-title{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;font-weight:600;}
 
-/* ═══════════════════════════════════════════
-   STATS
-═══════════════════════════════════════════ */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  gap: 10px; margin-bottom: 1.75rem;
-}
-.stat-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px 14px;
-  transition: background var(--transition), border-color var(--transition);
-}
-.stat-n { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--accent); line-height:1; }
-.stat-l { font-size: 11px; color: var(--text3); margin-top: 4px; }
+/* EXAM ROWS */
+.exam-list{display:flex;flex-direction:column;gap:8px;}
+.exam-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:10px;cursor:pointer;transition:box-shadow .15s,border-color .15s,background var(--transition);touch-action:manipulation;}
+.exam-row:hover{box-shadow:var(--shadow);border-color:var(--border2);}
+.exam-row:active{opacity:.82;transform:scale(.997);}
+.exam-day{font-weight:600;font-size:13px;}
+.exam-date-str{font-size:11px;color:var(--text3);margin-top:1px;}
+.exam-comp{font-size:12px;color:var(--text2);margin-top:3px;}
+.exam-time{font-size:13px;font-weight:600;text-align:right;color:var(--text);}
+.exam-dur{font-size:11px;color:var(--text3);text-align:right;}
 
-/* ═══════════════════════════════════════════
-   SECTION TITLE
-═══════════════════════════════════════════ */
-.section-title {
-  font-size: 10px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text3);
-  margin-bottom: 12px; font-weight: 600;
-}
+/* room/seat inline badges on rows */
+.exam-badges{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;}
+.badge-room{background:var(--room-bg);color:var(--room-text);border:1px solid var(--room-border);font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap;}
+.badge-seat{background:var(--seat-bg);color:var(--seat-text);border:1px solid var(--seat-border);font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap;}
 
-/* ═══════════════════════════════════════════
-   EXAM ROWS
-═══════════════════════════════════════════ */
-.exam-list { display: flex; flex-direction: column; gap: 8px; }
-.exam-row {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 13px 14px;
-  display: grid; grid-template-columns: 84px 1fr auto;
-  align-items: center; gap: 10px;
-  cursor: pointer;
-  transition: box-shadow 0.15s, border-color 0.15s, background var(--transition);
-  touch-action: manipulation;
-}
-.exam-row:hover { box-shadow: var(--shadow); border-color: var(--border2); }
-.exam-row:active { opacity: 0.82; transform: scale(0.997); }
-.exam-day { font-weight: 600; font-size: 13px; }
-.exam-date-str { font-size: 11px; color: var(--text3); margin-top: 1px; }
-.exam-comp { font-size: 12px; color: var(--text2); margin-top: 3px; }
-.exam-time { font-size: 13px; font-weight: 600; text-align: right; color: var(--text); }
-.exam-dur  { font-size: 11px; color: var(--text3); text-align: right; }
+.subject-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;margin-bottom:3px;}
+.s-bio  {background:var(--c-bio);  color:var(--ct-bio);}
+.s-chem {background:var(--c-chem); color:var(--ct-chem);}
+.s-phys {background:var(--c-phys); color:var(--ct-phys);}
+.s-maths{background:var(--c-maths);color:var(--ct-maths);}
+.s-eng  {background:var(--c-eng);  color:var(--ct-eng);}
+.s-engl {background:var(--c-engl); color:var(--ct-engl);}
+.s-welsh{background:var(--c-welsh);color:var(--ct-welsh);}
+.s-cs   {background:var(--c-cs);   color:var(--ct-cs);}
+.s-dt   {background:var(--c-dt);   color:var(--ct-dt);}
 
-.subject-pill {
-  display: inline-flex; align-items: center;
-  padding: 2px 8px; border-radius: 20px;
-  font-size: 11px; font-weight: 700;
-  white-space: nowrap;
-  margin-bottom: 3px;
-}
-.s-bio   { background: var(--c-bio);   color: var(--ct-bio);   }
-.s-chem  { background: var(--c-chem);  color: var(--ct-chem);  }
-.s-phys  { background: var(--c-phys);  color: var(--ct-phys);  }
-.s-maths { background: var(--c-maths); color: var(--ct-maths); }
-.s-eng   { background: var(--c-eng);   color: var(--ct-eng);   }
-.s-engl  { background: var(--c-engl);  color: var(--ct-engl);  }
-.s-welsh { background: var(--c-welsh); color: var(--ct-welsh); }
-.s-cs    { background: var(--c-cs);    color: var(--ct-cs);    }
-.s-dt    { background: var(--c-dt);    color: var(--ct-dt);    }
+/* COURSEWORK */
+.cw-list{display:flex;flex-direction:column;gap:8px;}
+.cw-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background var(--transition),border-color var(--transition);}
+.cw-subject{font-weight:500;font-size:14px;}
+.cw-comp{font-size:12px;color:var(--text2);margin-top:2px;}
+.cw-mark{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);white-space:nowrap;flex-shrink:0;}
 
-/* ═══════════════════════════════════════════
-   COURSEWORK
-═══════════════════════════════════════════ */
-.cw-list { display: flex; flex-direction: column; gap: 8px; }
-.cw-row {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 13px 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  transition: background var(--transition), border-color var(--transition);
-}
-.cw-subject { font-weight: 500; font-size: 14px; }
-.cw-comp { font-size: 12px; color: var(--text2); margin-top: 2px; }
-.cw-mark { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+/* PRACTICALS */
+.prac-list{display:flex;flex-direction:column;gap:8px;}
+.prac-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;transition:background var(--transition),border-color var(--transition);}
+.prac-subject{font-weight:500;font-size:14px;}
+.prac-comp{font-size:12px;color:var(--text2);margin-top:2px;}
+.tbc-badge{background:var(--accent-bg);color:var(--accent-text);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
 
-/* ═══════════════════════════════════════════
-   PRACTICALS
-═══════════════════════════════════════════ */
-.prac-list { display: flex; flex-direction: column; gap: 8px; }
-.prac-row {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 13px 14px;
-  display: flex; align-items: center; justify-content: space-between;
-  transition: background var(--transition), border-color var(--transition);
-}
-.prac-subject { font-weight: 500; font-size: 14px; }
-.prac-comp { font-size: 12px; color: var(--text2); margin-top: 2px; }
-.tbc-badge {
-  background: var(--accent-bg); color: var(--accent-text);
-  font-size: 11px; font-weight: 700; padding: 4px 10px;
-  border-radius: 20px; white-space: nowrap; flex-shrink: 0;
-  transition: background var(--transition), color var(--transition);
-}
+/* SEATING MAP */
+.seating-grid{display:flex;flex-direction:column;gap:8px;}
+.seating-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;cursor:pointer;transition:box-shadow .15s,border-color .15s,background var(--transition);touch-action:manipulation;}
+.seating-row:hover{box-shadow:var(--shadow);border-color:var(--border2);}
+.seating-row:active{opacity:.82;}
+.seating-left{}
+.seating-subj{font-weight:500;font-size:14px;margin-bottom:3px;}
+.seating-date{font-size:12px;color:var(--text2);}
+.seating-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.seat-big{font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent);line-height:1;}
+.seat-room-label{font-size:11px;color:var(--text3);}
 
-/* ═══════════════════════════════════════════
-   CALENDAR
-═══════════════════════════════════════════ */
-.cal-controls {
-  display: flex; align-items: center;
-  justify-content: space-between; margin-bottom: 14px;
-}
-.cal-month-label { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); }
-.cal-nav { display: flex; gap: 8px; }
-.cal-nav-btn {
-  width: 36px; height: 36px;
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--surface); cursor: pointer; font-size: 15px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text);
-  transition: background 0.12s, border-color 0.12s;
-  touch-action: manipulation;
-}
-.cal-nav-btn:hover { background: var(--surface2); }
-.cal-nav-btn:active { transform: scale(0.9); }
+/* CALENDAR */
+.cal-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.cal-month-label{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);}
+.cal-nav{display:flex;gap:8px;}
+.cal-nav-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background .12s;touch-action:manipulation;}
+.cal-nav-btn:hover{background:var(--surface2);}
+.cal-nav-btn:active{transform:scale(.9);}
+.cal-grid{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:background var(--transition),border-color var(--transition);}
+.cal-days-header{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--border);background:var(--surface2);}
+.cal-day-name{text-align:center;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding:9px 2px;}
+.cal-body{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-cell{min-height:78px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px 4px;cursor:pointer;transition:background .12s;user-select:none;}
+.cal-cell:hover:not(.empty){background:var(--surface2);}
+.cal-cell:active:not(.empty){background:var(--surface3);}
+.cal-cell:nth-child(7n){border-right:none;}
+.cal-cell.empty{background:var(--empty-bg);cursor:default;pointer-events:none;}
+.cal-cell.selected{outline:2px solid var(--accent);outline-offset:-2px;}
+.cal-cell.today .cal-num{background:var(--today-bg);color:var(--today-text);border-radius:50%;font-weight:700;}
+.cal-num{font-size:12px;font-weight:500;width:22px;height:22px;display:flex;align-items:center;justify-content:center;margin-bottom:3px;color:var(--text);}
+.cal-exam-chip{display:block;font-size:10px;font-weight:700;padding:2px 4px;border-radius:4px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:opacity .1s;pointer-events:auto;}
+.cal-exam-chip:hover{opacity:.7;}
 
-.cal-grid {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); overflow: hidden;
-  transition: background var(--transition), border-color var(--transition);
-}
-.cal-days-header {
-  display: grid; grid-template-columns: repeat(7,1fr);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface2);
-}
-.cal-day-name {
-  text-align: center; font-size: 10px; font-weight: 700;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text3); padding: 9px 2px;
-}
-.cal-body { display: grid; grid-template-columns: repeat(7,1fr); }
+/* DAY PANEL */
+.day-panel{margin-top:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;transition:background var(--transition),border-color var(--transition);animation:slidein .2s ease;}
+@keyframes slidein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.day-panel-header{padding:13px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.day-panel-date{font-family:'DM Serif Display',serif;font-size:17px;flex:1;color:var(--text);}
+.day-panel-close{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--text2);flex-shrink:0;}
+.day-panel-close:hover{background:var(--surface3);}
+.day-panel-body{padding:8px 10px;}
+.day-exam-item{display:flex;align-items:flex-start;gap:10px;padding:10px 8px;border-radius:var(--radius-sm);cursor:pointer;transition:background .12s;touch-action:manipulation;}
+.day-exam-item:hover{background:var(--surface2);}
+.day-exam-item-left{width:42px;flex-shrink:0;text-align:center;}
+.day-exam-item-time{font-size:13px;font-weight:700;color:var(--accent);}
+.day-exam-item-dur{font-size:10px;color:var(--text3);}
+.day-exam-item-subject{font-weight:500;font-size:14px;color:var(--text);}
+.day-exam-item-comp{font-size:12px;color:var(--text2);margin-top:2px;}
+.day-exam-item-badges{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;}
+.no-exam-state{display:flex;flex-direction:column;align-items:center;padding:28px 16px;gap:6px;text-align:center;}
+.no-exam-icon{font-size:30px;}
+.no-exam-label{font-size:14px;font-weight:600;color:var(--text2);}
+.no-exam-sub{font-size:12px;color:var(--text3);}
 
-.cal-cell {
-  min-height: 78px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 5px 4px;
-  cursor: pointer; position: relative;
-  transition: background 0.12s;
-  user-select: none;
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:var(--overlay);z-index:300;display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity .22s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--modal-bg);width:100%;max-width:480px;border-radius:20px 20px 0 0;box-shadow:var(--shadow-lg);transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1),background var(--transition);padding-bottom:env(safe-area-inset-bottom,8px);max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.modal-overlay.open .modal{transform:translateY(0);}
+@media(min-width:520px){
+  .modal-overlay{align-items:center;padding:1rem;}
+  .modal{border-radius:20px;max-height:84vh;}
 }
-.cal-cell:hover:not(.empty) { background: var(--surface2); }
-.cal-cell:active:not(.empty) { background: var(--surface3); }
-.cal-cell:nth-child(7n) { border-right: none; }
-.cal-cell.empty { background: var(--empty-bg); cursor: default; pointer-events: none; }
-.cal-cell.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
-.cal-cell.today .cal-num {
-  background: var(--today-bg); color: var(--today-text);
-  border-radius: 50%; font-weight: 700;
-}
-.cal-num {
-  font-size: 12px; font-weight: 500;
-  width: 22px; height: 22px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 3px; color: var(--text);
-}
-.cal-exam-chip {
-  display: block; font-size: 10px; font-weight: 700;
-  padding: 2px 4px; border-radius: 4px; margin-bottom: 2px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  cursor: pointer; transition: opacity 0.1s; pointer-events: auto;
-}
-.cal-exam-chip:hover { opacity: 0.7; }
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 0;}
+.modal-color-bar{height:4px;border-radius:2px;margin:10px 20px 0;}
+.modal-top{padding:14px 20px 12px;position:relative;}
+.modal-close{position:absolute;top:12px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--text2);touch-action:manipulation;}
+.modal-close:hover{background:var(--surface3);}
+.modal-subject-tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.modal-title{font-family:'DM Serif Display',serif;font-size:21px;line-height:1.2;margin-bottom:4px;color:var(--text);padding-right:36px;}
+.modal-date-line{font-size:13px;color:var(--text2);}
+.modal-body{padding:4px 20px 16px;}
+.modal-detail-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;gap:12px;}
+.modal-detail-row:last-child{border-bottom:none;}
+.modal-detail-label{color:var(--text2);flex-shrink:0;}
+.modal-detail-value{font-weight:500;text-align:right;color:var(--text);}
 
-/* ─── DAY PANEL (below calendar) ─── */
-.day-panel {
-  margin-top: 12px;
-  border: 1px solid var(--border); border-radius: var(--radius);
-  background: var(--surface); overflow: hidden;
-  transition: background var(--transition), border-color var(--transition);
-  animation: slidein 0.2s ease;
-}
-@keyframes slidein { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+/* modal bar + tag colours driven by subject class */
+.modal-color-bar.s-bio  {background:var(--ct-bio);}
+.modal-color-bar.s-chem {background:var(--ct-chem);}
+.modal-color-bar.s-phys {background:var(--ct-phys);}
+.modal-color-bar.s-maths{background:var(--ct-maths);}
+.modal-color-bar.s-eng  {background:var(--ct-eng);}
+.modal-color-bar.s-engl {background:var(--ct-engl);}
+.modal-color-bar.s-welsh{background:var(--ct-welsh);}
+.modal-color-bar.s-cs   {background:var(--ct-cs);}
+.modal-color-bar.s-dt   {background:var(--ct-dt);}
+.modal-subject-tag.s-bio  {color:var(--ct-bio);}
+.modal-subject-tag.s-chem {color:var(--ct-chem);}
+.modal-subject-tag.s-phys {color:var(--ct-phys);}
+.modal-subject-tag.s-maths{color:var(--ct-maths);}
+.modal-subject-tag.s-eng  {color:var(--ct-eng);}
+.modal-subject-tag.s-engl {color:var(--ct-engl);}
+.modal-subject-tag.s-welsh{color:var(--ct-welsh);}
+.modal-subject-tag.s-cs   {color:var(--ct-cs);}
+.modal-subject-tag.s-dt   {color:var(--ct-dt);}
 
-.day-panel-header {
-  padding: 13px 14px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; gap: 10px;
-}
-.day-panel-date { font-family: 'DM Serif Display', serif; font-size: 17px; flex: 1; color: var(--text); }
-.day-panel-close {
-  width: 28px; height: 28px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--surface2);
-  cursor: pointer; font-size: 13px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text2); flex-shrink: 0; transition: background 0.12s;
-}
-.day-panel-close:hover { background: var(--surface3); }
-.day-panel-body { padding: 8px 10px; }
+/* seat highlight inside modal */
+.modal-seat-highlight{margin:12px 0 4px;background:var(--seat-bg);border:1px solid var(--seat-border);border-radius:var(--radius-sm);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.modal-seat-big{font-family:'DM Serif Display',serif;font-size:40px;color:var(--seat-text);line-height:1;}
+.modal-seat-right{}
+.modal-seat-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--seat-text);opacity:.7;margin-bottom:2px;}
+.modal-room-line{font-size:14px;font-weight:600;color:var(--seat-text);}
 
-.day-exam-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 10px 8px; border-radius: var(--radius-sm);
-  cursor: pointer; transition: background 0.12s;
-  touch-action: manipulation;
+@media(max-width:480px){
+  .header-inner{padding:1.4rem 1rem;}
+  .main{padding:1.25rem .75rem 5rem;}
+  .stats-grid{gap:8px;}
+  .stat-card{padding:14px 10px;}
+  .stat-n{font-size:28px;}
+  .exam-row{grid-template-columns:70px 1fr;padding:12px 10px;}
+  .exam-time-block{display:none;}
+  .cal-cell{min-height:56px;padding:3px 2px;}
+  .cal-num{font-size:11px;width:20px;height:20px;}
+  .cal-exam-chip{font-size:9px;padding:1px 3px;}
+  .cal-day-name{font-size:9px;padding:7px 1px;}
+  .nav-tab{padding:12px 13px;font-size:12px;}
+  .modal-title{font-size:19px;}
+  .cal-month-label{font-size:18px;}
+  .seating-row{grid-template-columns:1fr auto;}
+  .seat-big{font-size:22px;}
 }
-.day-exam-item:hover { background: var(--surface2); }
-.day-exam-item-left { width: 42px; flex-shrink: 0; text-align: center; }
-.day-exam-item-time { font-size: 13px; font-weight: 700; color: var(--accent); }
-.day-exam-item-dur  { font-size: 10px; color: var(--text3); }
-.day-exam-item-subject { font-weight: 500; font-size: 14px; color: var(--text); }
-.day-exam-item-comp    { font-size: 12px; color: var(--text2); margin-top: 2px; }
-
-.no-exam-state {
-  display: flex; flex-direction: column;
-  align-items: center; padding: 28px 16px; gap: 6px;
-  text-align: center;
-}
-.no-exam-icon  { font-size: 30px; }
-.no-exam-label { font-size: 14px; font-weight: 600; color: var(--text2); }
-.no-exam-sub   { font-size: 12px; color: var(--text3); }
-
-/* ═══════════════════════════════════════════
-   MODAL  (slides up from bottom on mobile)
-═══════════════════════════════════════════ */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: var(--overlay); z-index: 300;
-  display: flex; align-items: flex-end; justify-content: center;
-  padding: 0; opacity: 0; pointer-events: none;
-  transition: opacity 0.22s;
-}
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--modal-bg); width: 100%; max-width: 480px;
-  border-radius: 20px 20px 0 0;
-  box-shadow: var(--shadow-lg);
-  transform: translateY(100%);
-  transition: transform 0.28s cubic-bezier(0.32,0.72,0,1), background var(--transition);
-  padding-bottom: env(safe-area-inset-bottom, 8px);
-  max-height: 90vh; overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.modal-overlay.open .modal { transform: translateY(0); }
-
-@media (min-width: 520px) {
-  .modal-overlay { align-items: center; padding: 1rem; }
-  .modal { border-radius: 20px; max-height: 84vh; }
-}
-
-.modal-handle { width: 36px; height: 4px; background: var(--border2); border-radius: 2px; margin: 12px auto 0; }
-.modal-color-bar { height: 4px; border-radius: 2px; margin: 10px 20px 0; }
-.modal-top { padding: 14px 20px 12px; position: relative; }
-.modal-close {
-  position: absolute; top: 12px; right: 14px;
-  width: 30px; height: 30px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--surface2);
-  cursor: pointer; font-size: 14px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text2); transition: background 0.12s;
-  touch-action: manipulation;
-}
-.modal-close:hover { background: var(--surface3); }
-
-.modal-subject-tag { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
-.modal-title { font-family: 'DM Serif Display', serif; font-size: 21px; line-height: 1.2; margin-bottom: 4px; color: var(--text); padding-right: 36px; }
-.modal-date-line { font-size: 13px; color: var(--text2); }
-
-.modal-body { padding: 4px 20px 16px; }
-.modal-detail-row {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 11px 0; border-bottom: 1px solid var(--border);
-  font-size: 14px; gap: 12px;
-}
-.modal-detail-row:last-child { border-bottom: none; }
-.modal-detail-label { color: var(--text2); flex-shrink: 0; }
-.modal-detail-value { font-weight: 500; text-align: right; color: var(--text); }
-
-/* ═══════════════════════════════════════════
-   MOBILE RESPONSIVE
-═══════════════════════════════════════════ */
-@media (max-width: 480px) {
-  .header-inner { padding: 1.4rem 1rem 1.4rem; }
-  .main { padding: 1.25rem 0.75rem 5rem; }
-  .stats-grid { gap: 8px; }
-  .stat-card { padding: 14px 10px; }
-  .stat-n { font-size: 28px; }
-  .exam-row { grid-template-columns: 70px 1fr; padding: 12px 10px; }
-  .exam-time-block { display: none; }
-  .cal-cell { min-height: 56px; padding: 3px 2px; }
-  .cal-num { font-size: 11px; width: 20px; height: 20px; }
-  .cal-exam-chip { font-size: 9px; padding: 1px 3px; }
-  .cal-day-name { font-size: 9px; padding: 7px 1px; }
-  .nav-tab { padding: 12px 13px; font-size: 12px; }
-  .modal-title { font-size: 19px; }
-  .cal-month-label { font-size: 18px; }
-}
-@media (max-width: 360px) {
-  .cal-exam-chip { display: none; }
-  .cal-cell.has-exam::after {
-    content: ''; display: block; width: 5px; height: 5px;
-    border-radius: 50%; background: var(--accent); margin: 2px auto 0;
-  }
+@media(max-width:360px){
+  .cal-exam-chip{display:none;}
+  .cal-cell.has-exam::after{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:2px auto 0;}
 }
 </style>
 </head>
@@ -524,7 +296,8 @@ body {
   <div class="nav-inner">
     <button class="nav-tab active" onclick="showPanel('overview',this)">Overview</button>
     <button class="nav-tab" onclick="showPanel('calendar',this)">Calendar</button>
-    <button class="nav-tab" onclick="showPanel('exams',this)">Written Exams</button>
+    <button class="nav-tab" onclick="showPanel('seating',this)">🪑 Seating</button>
+    <button class="nav-tab" onclick="showPanel('exams',this)">All Exams</button>
     <button class="nav-tab" onclick="showPanel('coursework',this)">Coursework</button>
     <button class="nav-tab" onclick="showPanel('practicals',this)">Practicals</button>
   </div>
@@ -548,8 +321,8 @@ body {
     <div class="cal-controls">
       <div class="cal-month-label" id="cal-month-label">May 2026</div>
       <div class="cal-nav">
-        <button class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">&#8592;</button>
-        <button class="cal-nav-btn" onclick="changeMonth(1)"  aria-label="Next month">&#8594;</button>
+        <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8592;</button>
+        <button class="cal-nav-btn" onclick="changeMonth(1)">&#8594;</button>
       </div>
     </div>
     <div class="cal-grid">
@@ -564,13 +337,19 @@ body {
     <div class="day-panel" id="day-panel" style="display:none">
       <div class="day-panel-header">
         <div class="day-panel-date" id="day-panel-date"></div>
-        <button class="day-panel-close" onclick="closeDayPanel()" aria-label="Close">&#10005;</button>
+        <button class="day-panel-close" onclick="closeDayPanel()">&#10005;</button>
       </div>
       <div class="day-panel-body" id="day-panel-body"></div>
     </div>
   </div>
 
-  <!-- WRITTEN EXAMS -->
+  <!-- SEATING -->
+  <div id="panel-seating" class="panel">
+    <div class="section-title">Your rooms &amp; seat numbers — tap to view full exam details</div>
+    <div class="seating-grid" id="seating-grid"></div>
+  </div>
+
+  <!-- ALL EXAMS -->
   <div id="panel-exams" class="panel">
     <div class="section-title">Written exams — 13 total</div>
     <div class="exam-list" id="exams-list"></div>
@@ -601,7 +380,7 @@ body {
     <p style="margin-top:14px;font-size:12px;color:var(--text3);">Check with your teacher for confirmed dates.</p>
   </div>
 
-</div><!-- /main -->
+</div>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
@@ -609,7 +388,7 @@ body {
     <div class="modal-handle"></div>
     <div class="modal-color-bar" id="modal-bar"></div>
     <div class="modal-top">
-      <button class="modal-close" onclick="closeModal()" aria-label="Close">&#10005;</button>
+      <button class="modal-close" onclick="closeModal()">&#10005;</button>
       <div class="modal-subject-tag" id="modal-tag"></div>
       <div class="modal-title" id="modal-title"></div>
       <div class="modal-date-line" id="modal-date"></div>
@@ -619,56 +398,90 @@ body {
 </div>
 
 <script>
-/* ─── EXAM DATA ─── */
 const exams = [
-  { date:'2026-05-12', day:'Tuesday',   dateStr:'12 May 2026',  start:'13:00', dur:105, subject:'Biology',              comp:'Unit 2: Variation & Homeostasis Higher',   board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-bio'   },
-  { date:'2026-05-13', day:'Wednesday', dateStr:'13 May 2026',  start:'09:00', dur:90,  subject:'Welsh Second Language', comp:'Unit 3: Written Narrative',               board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-welsh' },
-  { date:'2026-05-13', day:'Wednesday', dateStr:'13 May 2026',  start:'13:00', dur:105, subject:'Computer Science',      comp:'Unit 1: Understanding',                   board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-cs'    },
-  { date:'2026-05-14', day:'Thursday',  dateStr:'14 May 2026',  start:'09:00', dur:105, subject:'Maths Intermediate',    comp:'Unit 1: Non-Calculator',                  board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-maths' },
-  { date:'2026-05-18', day:'Monday',    dateStr:'18 May 2026',  start:'09:00', dur:105, subject:'Chemistry',             comp:'Unit 2: Chemical Bonding Higher',          board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-chem'  },
-  { date:'2026-05-19', day:'Tuesday',   dateStr:'19 May 2026',  start:'09:00', dur:120, subject:'English Literature',    comp:'Unit 2A: Heritage Drama & Prose Higher',  board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-engl'  },
-  { date:'2026-05-19', day:'Tuesday',   dateStr:'19 May 2026',  start:'13:00', dur:120, subject:'Computer Science',      comp:'Unit 2: Computational Thinking',          board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-cs'    },
-  { date:'2026-05-21', day:'Thursday',  dateStr:'21 May 2026',  start:'09:00', dur:120, subject:'English Language',      comp:'Unit 2: Description',                     board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-eng'   },
-  { date:'2026-05-22', day:'Friday',    dateStr:'22 May 2026',  start:'09:00', dur:105, subject:'Physics',               comp:'Unit 2: Forces & Space Higher',           board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-phys'  },
-  { date:'2026-06-02', day:'Tuesday',   dateStr:'2 June 2026',  start:'09:00', dur:90,  subject:'Welsh Second Language', comp:'Unit 4: Descriptive — Written',           board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-welsh' },
-  { date:'2026-06-05', day:'Friday',    dateStr:'5 June 2026',  start:'09:00', dur:120, subject:'English Language',      comp:'Unit 3: Argumentation',                   board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-eng'   },
-  { date:'2026-06-10', day:'Wednesday', dateStr:'10 June 2026', start:'09:00', dur:105, subject:'Maths Intermediate',    comp:'Unit 2: Calculator',                      board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-maths' },
-  { date:'2026-06-10', day:'Wednesday', dateStr:'10 June 2026', start:'13:00', dur:120, subject:'D&T (Product Design)',  comp:'Unit 1: D&T in the 21st Century',         board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-dt'    },
+  { date:'2026-05-12', day:'Tuesday',   dateStr:'12 May 2026',  start:'13:00', dur:'1h 45m', subject:'Biology',              comp:'Unit 2: Variation & Homeostasis Higher',   board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-bio',   room:'Sports Hall', seat:'E9'  },
+  { date:'2026-05-13', day:'Wednesday', dateStr:'13 May 2026',  start:'09:00', dur:'1h 30m', subject:'Welsh Second Language', comp:'Unit 3: Written Narrative',               board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-welsh', room:'Sports Hall', seat:'L3'  },
+  { date:'2026-05-13', day:'Wednesday', dateStr:'13 May 2026',  start:'13:00', dur:'1h 45m', subject:'Computer Science',      comp:'Unit 1: Understanding',                   board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-cs',    room:'Sports Hall', seat:'D10' },
+  { date:'2026-05-14', day:'Thursday',  dateStr:'14 May 2026',  start:'09:00', dur:'1h 45m', subject:'Maths Intermediate',    comp:'Unit 1: Non-Calculator',                  board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-maths', room:'Sports Hall', seat:'L7'  },
+  { date:'2026-05-18', day:'Monday',    dateStr:'18 May 2026',  start:'09:00', dur:'1h 45m', subject:'Chemistry',             comp:'Unit 2: Chemical Bonding Higher',          board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-chem',  room:'Sports Hall', seat:'E9'  },
+  { date:'2026-05-19', day:'Tuesday',   dateStr:'19 May 2026',  start:'09:00', dur:'2h 00m', subject:'English Literature',    comp:'Unit 2A: Heritage Drama & Prose Higher',  board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-engl',  room:'ICT Room 1',  seat:'C1'  },
+  { date:'2026-05-19', day:'Tuesday',   dateStr:'19 May 2026',  start:'13:00', dur:'2h 00m', subject:'Computer Science',      comp:'Unit 2: Computational Thinking',          board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-cs',    room:'ICT Room 1',  seat:'F4'  },
+  { date:'2026-05-21', day:'Thursday',  dateStr:'21 May 2026',  start:'09:00', dur:'2h 00m', subject:'English Language',      comp:'Unit 2: Description',                     board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-eng',   room:'ICT Room 1',  seat:'C10' },
+  { date:'2026-05-22', day:'Friday',    dateStr:'22 May 2026',  start:'09:00', dur:'1h 45m', subject:'Physics',               comp:'Unit 2: Forces & Space Higher',           board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-phys',  room:'Sports Hall', seat:'H8'  },
+  { date:'2026-06-02', day:'Tuesday',   dateStr:'2 June 2026',  start:'09:00', dur:'1h 30m', subject:'Welsh Second Language', comp:'Unit 4: Descriptive — Written',           board:'WJEC/GCSE', level:'GCSE/B',  cls:'s-welsh', room:'Sports Hall', seat:'K8'  },
+  { date:'2026-06-05', day:'Friday',    dateStr:'5 June 2026',  start:'09:00', dur:'2h 00m', subject:'English Language',      comp:'Unit 3: Argumentation',                   board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-eng',   room:'ICT Room 1',  seat:'H4'  },
+  { date:'2026-06-10', day:'Wednesday', dateStr:'10 June 2026', start:'09:00', dur:'1h 45m', subject:'Maths Intermediate',    comp:'Unit 2: Calculator',                      board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-maths', room:'Sports Hall', seat:'G9'  },
+  { date:'2026-06-10', day:'Wednesday', dateStr:'10 June 2026', start:'13:00', dur:'2h 00m', subject:'D&T (Product Design)',  comp:'Unit 1: D&T in the 21st Century',         board:'WJEC/GCSE', level:'GCSE/FC', cls:'s-dt',    room:'ICT Room 2',  seat:'D10' },
 ];
 
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const LONG_DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const LONG_DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let currentYear=2026, currentMonth=4, selectedDateStr=null;
 
-let currentYear = 2026, currentMonth = 4, selectedDateStr = null;
+const short=s=>({'Biology':'Bio','Chemistry':'Chem','Physics':'Phys','Maths Intermediate':'Maths','English Literature':'Eng Lit','English Language':'Eng Lang','Welsh Second Language':'Welsh','Computer Science':'CS','D&T (Product Design)':'D&T'}[s]||s);
+const niceDate=(y,mo,d)=>{const dt=new Date(y,mo,d);return `${LONG_DAYS[dt.getDay()]}, ${d} ${MONTHS[mo]} ${y}`;};
 
-/* ─── UTILS ─── */
-const fmt = m => m<60 ? m+' mins' : (m%60 ? `${Math.floor(m/60)}h ${m%60}m` : `${Math.floor(m/60)} hr`);
-const short = s => ({'Biology':'Bio','Chemistry':'Chem','Physics':'Phys','Maths Intermediate':'Maths','English Literature':'Eng Lit','English Language':'Eng Lang','Welsh Second Language':'Welsh','Computer Science':'CS','D&T (Product Design)':'D&T'}[s]||s);
-const niceDate = (y,mo,d) => { const dt=new Date(y,mo,d); return `${LONG_DAYS[dt.getDay()]}, ${d} ${MONTHS[mo]} ${y}`; };
-
-/* ─── THEME ─── */
-function toggleTheme() {
-  const h = document.documentElement;
-  const next = h.dataset.theme==='light'?'dark':'light';
-  h.dataset.theme = next;
-  try { localStorage.setItem('berty-theme', next); } catch(e){}
+/* THEME */
+function toggleTheme(){
+  const h=document.documentElement;
+  const n=h.dataset.theme==='light'?'dark':'light';
+  h.dataset.theme=n;
+  try{localStorage.setItem('berty-theme',n);}catch(e){}
 }
-try { const t=localStorage.getItem('berty-theme'); if(t) document.documentElement.dataset.theme=t; } catch(e){}
+try{const t=localStorage.getItem('berty-theme');document.documentElement.dataset.theme=t||'dark';}catch(e){document.documentElement.dataset.theme='dark';}
 
-/* ─── PANELS ─── */
-function showPanel(id, btn) {
+/* PANELS */
+function showPanel(id,btn){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('panel-'+id).classList.add('active');
   btn.classList.add('active');
-  if (id==='calendar') buildCalendar();
+  if(id==='calendar') buildCalendar();
 }
 
-/* ─── EXAM ROWS ─── */
-function buildExamRow(exam) {
-  const div = document.createElement('div');
-  div.className = 'exam-row';
-  div.innerHTML = `
+/* MODAL */
+function openModal(exam){
+  // Remove previous subject class from bar and tag, add current one
+  const bar=document.getElementById('modal-bar');
+  const tag=document.getElementById('modal-tag');
+  bar.className='modal-color-bar '+exam.cls;
+  tag.className='modal-subject-tag '+exam.cls;
+  tag.textContent=exam.subject;
+  document.getElementById('modal-title').textContent=exam.comp;
+  document.getElementById('modal-date').textContent=exam.day+', '+exam.dateStr+' · '+exam.start;
+
+  const seatBlock = exam.seat ? `
+    <div class="modal-seat-highlight">
+      <div class="modal-seat-big">${exam.seat}</div>
+      <div class="modal-seat-right">
+        <div class="modal-seat-label">Your seat</div>
+        <div class="modal-room-line">📍 ${exam.room}</div>
+      </div>
+    </div>` : '';
+
+  document.getElementById('modal-body').innerHTML = seatBlock + `
+    <div class="modal-detail-row"><span class="modal-detail-label">Date</span><span class="modal-detail-value">${exam.day}, ${exam.dateStr}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">Start time</span><span class="modal-detail-value">${exam.start}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">Duration</span><span class="modal-detail-value">${exam.dur}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">Room</span><span class="modal-detail-value">${exam.room}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">Seat</span><span class="modal-detail-value">${exam.seat}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">Board</span><span class="modal-detail-value">${exam.board}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">Level</span><span class="modal-detail-value">${exam.level}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">Candidate No.</span><span class="modal-detail-value">7395</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-label">UCI</span><span class="modal-detail-value">686180217395Y</span></div>`;
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
+function handleOverlayClick(e){if(e.target.id==='modal-overlay')closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* EXAM ROW BUILDER */
+function buildExamRow(exam){
+  const div=document.createElement('div');
+  div.className='exam-row';
+  div.innerHTML=`
     <div>
       <div class="exam-day">${exam.day.slice(0,3)}</div>
       <div class="exam-date-str">${exam.dateStr}</div>
@@ -676,102 +489,94 @@ function buildExamRow(exam) {
     <div>
       <span class="subject-pill ${exam.cls}">${short(exam.subject)}</span>
       <div class="exam-comp">${exam.comp}</div>
+      <div class="exam-badges">
+        <span class="badge-room">📍 ${exam.room}</span>
+        <span class="badge-seat">🪑 ${exam.seat}</span>
+      </div>
     </div>
     <div class="exam-time-block">
       <div class="exam-time">${exam.start}</div>
-      <div class="exam-dur">${fmt(exam.dur)}</div>
+      <div class="exam-dur">${exam.dur}</div>
     </div>`;
-  div.addEventListener('click', ()=>openModal(exam));
+  div.addEventListener('click',()=>openModal(exam));
   return div;
 }
 
-function populateLists() {
-  const ol=document.getElementById('overview-list'), el=document.getElementById('exams-list');
-  exams.forEach(ex=>{ ol.appendChild(buildExamRow(ex)); el.appendChild(buildExamRow(ex)); });
+/* SEATING TAB */
+function buildSeatingGrid(){
+  const grid=document.getElementById('seating-grid');
+  exams.forEach(ex=>{
+    const row=document.createElement('div');
+    row.className='seating-row';
+    row.innerHTML=`
+      <div class="seating-left">
+        <div class="seating-subj"><span class="subject-pill ${ex.cls}">${short(ex.subject)}</span></div>
+        <div class="seating-date">${ex.day}, ${ex.dateStr} · ${ex.start} · ${ex.dur}</div>
+      </div>
+      <div class="seating-right">
+        <div class="seat-big">${ex.seat}</div>
+        <div class="seat-room-label">${ex.room}</div>
+      </div>`;
+    row.addEventListener('click',()=>openModal(ex));
+    grid.appendChild(row);
+  });
 }
 
-/* ─── MODAL ─── */
-function openModal(exam) {
-  document.getElementById('modal-bar').className = 'modal-color-bar ' + exam.cls;
-  document.getElementById('modal-bar').style.background = getComputedStyle(document.documentElement).getPropertyValue('--ct-'+exam.cls.replace('s-',''));
-  document.getElementById('modal-tag').textContent = exam.subject;
-  document.getElementById('modal-tag').style.color = getComputedStyle(document.documentElement).getPropertyValue('--ct-'+exam.cls.replace('s-',''));
-  document.getElementById('modal-title').textContent = exam.comp;
-  document.getElementById('modal-date').textContent = exam.day+', '+exam.dateStr+' · '+exam.start;
-  document.getElementById('modal-body').innerHTML = `
-    <div class="modal-detail-row"><span class="modal-detail-label">Date</span><span class="modal-detail-value">${exam.day}, ${exam.dateStr}</span></div>
-    <div class="modal-detail-row"><span class="modal-detail-label">Start time</span><span class="modal-detail-value">${exam.start}</span></div>
-    <div class="modal-detail-row"><span class="modal-detail-label">Duration</span><span class="modal-detail-value">${fmt(exam.dur)}</span></div>
-    <div class="modal-detail-row"><span class="modal-detail-label">Board</span><span class="modal-detail-value">${exam.board}</span></div>
-    <div class="modal-detail-row"><span class="modal-detail-label">Level</span><span class="modal-detail-value">${exam.level}</span></div>
-    <div class="modal-detail-row"><span class="modal-detail-label">Candidate No.</span><span class="modal-detail-value">7395</span></div>
-    <div class="modal-detail-row"><span class="modal-detail-label">UCI</span><span class="modal-detail-value">686180217395Y</span></div>`;
-  document.getElementById('modal-overlay').classList.add('open');
-  document.body.style.overflow='hidden';
+/* LISTS */
+function populateLists(){
+  const ol=document.getElementById('overview-list'),el=document.getElementById('exams-list');
+  exams.forEach(ex=>{ol.appendChild(buildExamRow(ex));el.appendChild(buildExamRow(ex));});
+  buildSeatingGrid();
 }
-function closeModal() {
-  document.getElementById('modal-overlay').classList.remove('open');
-  document.body.style.overflow='';
-}
-function handleOverlayClick(e) { if(e.target.id==='modal-overlay') closeModal(); }
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
 
-/* ─── CALENDAR ─── */
-function buildCalendar() {
-  document.getElementById('cal-month-label').textContent = MONTHS[currentMonth]+' '+currentYear;
+/* CALENDAR */
+function buildCalendar(){
+  document.getElementById('cal-month-label').textContent=MONTHS[currentMonth]+' '+currentYear;
   const body=document.getElementById('cal-body');
   body.innerHTML='';
-
-  let off = new Date(currentYear, currentMonth, 1).getDay()-1;
-  if(off<0) off=6;
-  const days = new Date(currentYear, currentMonth+1, 0).getDate();
-  const today = new Date();
-
-  for(let i=0;i<off;i++) { const c=document.createElement('div'); c.className='cal-cell empty'; body.appendChild(c); }
-
-  for(let d=1;d<=days;d++) {
+  let off=new Date(currentYear,currentMonth,1).getDay()-1;
+  if(off<0)off=6;
+  const days=new Date(currentYear,currentMonth+1,0).getDate();
+  const today=new Date();
+  for(let i=0;i<off;i++){const c=document.createElement('div');c.className='cal-cell empty';body.appendChild(c);}
+  for(let d=1;d<=days;d++){
     const ds=`${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const cell=document.createElement('div');
     cell.className='cal-cell';
-    if(today.getFullYear()===currentYear && today.getMonth()===currentMonth && today.getDate()===d) cell.classList.add('today');
-    if(selectedDateStr===ds) cell.classList.add('selected');
-
-    const num=document.createElement('div'); num.className='cal-num'; num.textContent=d;
+    if(today.getFullYear()===currentYear&&today.getMonth()===currentMonth&&today.getDate()===d)cell.classList.add('today');
+    if(selectedDateStr===ds)cell.classList.add('selected');
+    const num=document.createElement('div');num.className='cal-num';num.textContent=d;
     cell.appendChild(num);
-
     const dayExams=exams.filter(e=>e.date===ds);
-    if(dayExams.length) cell.classList.add('has-exam');
-
+    if(dayExams.length)cell.classList.add('has-exam');
     dayExams.forEach(ex=>{
       const chip=document.createElement('span');
       chip.className='cal-exam-chip '+ex.cls;
       chip.textContent=short(ex.subject);
-      chip.addEventListener('click', e=>{ e.stopPropagation(); openModal(ex); });
+      chip.addEventListener('click',e=>{e.stopPropagation();openModal(ex);});
       cell.appendChild(chip);
     });
-
-    cell.addEventListener('click', e=>{
-      if(e.target.classList.contains('cal-exam-chip')) return;
-      openDayPanel(ds, d, dayExams);
+    cell.addEventListener('click',e=>{
+      if(e.target.classList.contains('cal-exam-chip'))return;
+      openDayPanel(ds,d,dayExams);
     });
     body.appendChild(cell);
   }
-
-  const rem=(off+days)%7; if(rem) for(let i=0;i<7-rem;i++){ const c=document.createElement('div'); c.className='cal-cell empty'; body.appendChild(c); }
+  const rem=(off+days)%7;
+  if(rem)for(let i=0;i<7-rem;i++){const c=document.createElement('div');c.className='cal-cell empty';body.appendChild(c);}
 }
 
-function openDayPanel(ds, dayNum, dayExams) {
+function openDayPanel(ds,dayNum,dayExams){
   selectedDateStr=ds;
   const panel=document.getElementById('day-panel');
   document.getElementById('day-panel-date').textContent=niceDate(currentYear,currentMonth,dayNum);
   panel.style.display='block';
   const pb=document.getElementById('day-panel-body');
-
-  if(!dayExams.length) {
+  if(!dayExams.length){
     pb.innerHTML=`<div class="no-exam-state">
       <div class="no-exam-icon">📭</div>
-      <div class="no-exam-label">No exams today</div>
-      <div class="no-exam-sub">No exams are scheduled on this date</div>
+      <div class="no-exam-label">No exams on this day</div>
+      <div class="no-exam-sub">Nothing scheduled — enjoy the free time!</div>
     </div>`;
   } else {
     pb.innerHTML='';
@@ -781,33 +586,34 @@ function openDayPanel(ds, dayNum, dayExams) {
       item.innerHTML=`
         <div class="day-exam-item-left">
           <div class="day-exam-item-time">${ex.start}</div>
-          <div class="day-exam-item-dur">${fmt(ex.dur)}</div>
+          <div class="day-exam-item-dur">${ex.dur}</div>
         </div>
         <div>
           <div><span class="subject-pill ${ex.cls}">${short(ex.subject)}</span></div>
           <div class="day-exam-item-comp">${ex.comp}</div>
+          <div class="day-exam-item-badges">
+            <span class="badge-room">📍 ${ex.room}</span>
+            <span class="badge-seat">🪑 ${ex.seat}</span>
+          </div>
         </div>`;
-      item.addEventListener('click', ()=>openModal(ex));
+      item.addEventListener('click',()=>openModal(ex));
       pb.appendChild(item);
     });
   }
-
-  // highlight selected cell
   document.querySelectorAll('.cal-cell').forEach(c=>c.classList.remove('selected'));
   document.querySelectorAll('.cal-cell:not(.empty)').forEach(c=>{
-    if(parseInt(c.querySelector('.cal-num').textContent)===dayNum) c.classList.add('selected');
+    if(parseInt(c.querySelector('.cal-num').textContent)===dayNum)c.classList.add('selected');
   });
-
-  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-function closeDayPanel() {
+function closeDayPanel(){
   document.getElementById('day-panel').style.display='none';
   selectedDateStr=null;
   document.querySelectorAll('.cal-cell').forEach(c=>c.classList.remove('selected'));
 }
 
-function changeMonth(dir) {
+function changeMonth(dir){
   currentMonth+=dir;
   if(currentMonth>11){currentMonth=0;currentYear++;}
   if(currentMonth<0){currentMonth=11;currentYear--;}
